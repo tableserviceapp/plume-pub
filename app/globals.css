@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-ink;
+    font-feature-settings: 'kern';
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Visible focus for keyboard users across the dark and light grounds. */
+  :focus-visible {
+    outline: 3px solid theme('colors.gold');
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto box-border w-full max-w-wrap px-5 sm:px-8;
+  }
+
+  /* Fully rounded pill buttons, min height 48px. Colours set per use. */
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full px-7 text-center font-sans font-semibold no-underline transition-colors;
+  }
+}
+
+/* Flat SVG fallback puppy (no-WebGL / reduced-motion). The `walking` class is
+   toggled on the <svg> by PuppyMable. */
+.pup svg .leg,
+.pup svg .head,
+.pup svg .bod {
+  transform-box: fill-box;
+}
+.pup svg .leg {
+  transform-origin: 50% 0;
+}
+.pup svg .head {
+  transform-origin: 50% 80%;
+}
+.pup svg .tail {
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+  animation: wag 0.4s ease-in-out infinite alternate;
+}
+.pup svg.walking .legA,
+.pup svg.walking .legD {
+  animation: step 0.32s ease-in-out infinite alternate;
+}
+.pup svg.walking .legB,
+.pup svg.walking .legC {
+  animation: step 0.32s ease-in-out infinite alternate-reverse;
+}
+.pup svg.walking .bod {
+  animation: bob 0.32s ease-in-out infinite alternate;
+}
+.pup svg:not(.walking) .head {
+  animation: tilt 3s ease-in-out infinite;
+}
+@keyframes step {
+  from {
+    transform: rotate(-20deg);
+  }
+  to {
+    transform: rotate(20deg);
+  }
+}
+@keyframes bob {
+  to {
+    transform: translateY(-5px);
+  }
+}
+@keyframes wag {
+  from {
+    transform: rotate(-22deg);
+  }
+  to {
+    transform: rotate(26deg);
+  }
+}
+@keyframes tilt {
+  50% {
+    transform: rotate(-7deg);
+  }
+}
+
+/* Respect reduced-motion for the decorative animations and smooth scroll. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-kenburns,
+  .animate-spin360,
+  .animate-marquee {
+    animation: none !important;
+  }
+  .pup svg * {
+    animation: none !important;
+  }
+}
