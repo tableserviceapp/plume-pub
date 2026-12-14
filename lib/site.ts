@@ -1,7 +1,7 @@
 // Site-wide constants derived from the environment.
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.plumeoffeathers.co.uk'
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://theplumeoffeathers.pub'
 ).replace(/\/$/, '');
 
 export const SITE_NAME = 'The Plume of Feathers, Ickleford';
